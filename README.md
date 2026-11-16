@@ -32,7 +32,13 @@
 4. 开启圈 X，重启 Fitdays，并在体脂秤亮屏时进入设备搜索页。
 5. 先比较禁用和启用脚本时的搜索结果。如果 App 报网络错误，立即禁用规则与 MitM。
 
-目前**不要启用绑定请求改写**，因为 `cn-api.fitdays.com` 的真实绑定路径尚未抓到。找到新接口后再补充第二条规则。
+如需一起测试绑定阶段，可以再添加以下**未验证**规则（务必先保存 `scripts/fitdays-bind.js` 到本地 Scripts 文件夹）：
+
+```text
+^https://cn-api\\.fitdays\\.com/api/device/bind(?:\\?.*)?$ url script-request-body fitdays-bind.js
+```
+
+注意：目前没有抓到新的真实绑定请求路径；该规则沿用旧版路径，仅当 Fitdays 实际请求匹配时才执行。由于当前设备仍未出现在 Fitdays 搜索列表，Bind 规则不会解决扫描阶段的问题。
 
 ## 隐私与安全
 
